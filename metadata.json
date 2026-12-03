@@ -1,0 +1,6 @@
+{
+  "name": "مِدار للأدوات الهندسية",
+  "description": "منصة متكاملة للأدوات الإلكترونية الدقيقة، أجهزة القياس المخبرية، محطات اللحام، ومعدات فحص الدوائر المطبوعة للمهندسين والمختبرات.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

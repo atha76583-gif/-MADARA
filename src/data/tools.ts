@@ -1,0 +1,403 @@
+import { SoftwareTool, ToolCategoryId, WorkflowPreset } from '../types/tools';
+
+export const STUDIO_IMAGES = {
+  hero: '/src/assets/images/madara_cyber_hero_1796282939224.jpg',
+  threat: '/src/assets/images/madara_threat_lab_1796282938074.jpg',
+  vault: '/src/assets/images/madara_crypto_vault_1796282939900.jpg',
+  code: '/src/assets/images/showcase_code_engine_1796278370937.jpg',
+  design: '/src/assets/images/showcase_color_design_1796278371313.jpg',
+  security: '/src/assets/images/showcase_security_crypto_1796278370669.jpg',
+};
+
+export const TOOL_CATEGORIES: { id: ToolCategoryId; label: string }[] = [
+  { id: 'all', label: 'جميع الأدوات' },
+  { id: 'cyber', label: 'الأمن السيبراني وSOC' },
+  { id: 'security', label: 'التشفير والهوية' },
+  { id: 'code', label: 'البرمجة والبيانات' },
+  { id: 'design', label: 'التصميم والألوان' },
+  { id: 'text', label: 'النصوص والمحتوى' },
+  { id: 'converters', label: 'التحويل والشبكات' },
+  { id: 'custom', label: 'أدواتي المرفوعة' },
+];
+
+export const SOFTWARE_TOOLS: SoftwareTool[] = [
+  {
+    id: 'log-ioc-hunter',
+    name: 'صائد مؤشرات الاختراق SOC',
+    englishName: 'SIEM Log & IOC Threat Hunter',
+    tagline: 'تحليل سجلات الخوادم، كشف هجمات SQLi/XSS/LFI، واستخراج IPs والهاشات وCVEs',
+    description:
+      'محرك تحليل سجلات أمني متكامل يفحص سجلات Apache/Nginx/SSH لكشف محاولات الاختراق، يصنف عناوين IP الخارجية والداخلية، يستخرج البصمات والثغرات CVE، ويصدّر حزمة IOC محايدة بصيغة JSON.',
+    category: 'cyber',
+    categoryLabel: 'الأمن السيبراني وSOC',
+    featured: true,
+    runtimeNote: 'SQLi/XSS/RCE · IPs · Hashes · Defang JSON',
+    capabilities: [
+      'كشف تلقائي لهجمات SQLi وXSS وPath Traversal وRCE',
+      'استخراج وفرز عناوين IP الخارجية والداخلية مع عدد الطلبات',
+      'تحييد الروابط والعناوين [.] وتصدير حزمة IOC JSON',
+    ],
+    shortcutHint: '01',
+    previewSample: '[SQLi] 185.220.101.44 -> UNION SELECT\n[CVE]  CVE-2024-3094 detected',
+  },
+  {
+    id: 'http-headers-audit',
+    name: 'مدقق ترويسات HTTP وباني CSP',
+    englishName: 'HTTP Security Headers & CSP Studio',
+    tagline: 'تدقيق 9 ضوابط أمان HTTP (HSTS, CSP, Cookies) وبناء إعدادات Nginx/Apache/Express',
+    description:
+      'افحص ترويسات استجابة أي خادم للكشف عن الثغرات الحرجة مثل غياب HSTS أو ضعف HttpOnly أو كشف الإصدارات، ثم ابنِ سياسة Content-Security-Policy صارمة مع توليد أكواد الخوادم الجاهزة.',
+    category: 'cyber',
+    categoryLabel: 'الأمن السيبراني وSOC',
+    featured: true,
+    runtimeNote: 'HSTS · CSP · Cookies · Nginx/Apache/Express',
+    capabilities: [
+      'فحص 9 ضوابط أمان مع تصنيف الخطورة وحلول النسخ الفوري',
+      'توليد سياسة CSP تفاعلية وكشف unsafe-inline و *',
+      'تصدير جاهز لخوادم Nginx و Apache و Express.js',
+    ],
+    shortcutHint: '02',
+    previewSample: 'Strict-Transport-Security: max-age=63072000\nX-Frame-Options: DENY',
+  },
+  {
+    id: 'aes-rsa-vault',
+    name: 'خزنة التشفير AES-256 و ECDSA',
+    englishName: 'AES-256-GCM, HMAC & Keypair Vault',
+    tagline: 'تشفير وفك تشفير فعلي بـ PBKDF2 + AES-GCM، توقيع HMAC، وتوليد مفاتيح PEM',
+    description:
+      'منظومة تشفير عسكرية تعمل عبر محرك Web Crypto الأصلي في المتصفح لتشفير الأسرار بـ AES-256-GCM مع Salt/IV عشوائي، وتوقيع والتحقق من Webhooks عبر HMAC، وتوليد أزواج مفاتيح ECDSA/RSA.',
+    category: 'cyber',
+    categoryLabel: 'الأمن السيبراني وSOC',
+    featured: true,
+    runtimeNote: 'AES-256-GCM · PBKDF2 100K · ECDSA/RSA PEM',
+    capabilities: [
+      'تشفير وفك تشفير نصوص حقيقية بحزمة MDR1 المشفرة',
+      'حساب والتحقق من تواقيع HMAC-SHA256 و SHA-512',
+      'توليد مفاتيح عامة وخاصة بصيغتي PEM و JWK',
+    ],
+    shortcutHint: '03',
+    previewSample: 'PBKDF2-SHA256 (100k) -> AES-256-GCM\n-----BEGIN PUBLIC KEY-----',
+  },
+  {
+    id: 'phishing-url-inspector',
+    name: 'فاحص روابط التصيّد وهجمات IDN',
+    englishName: 'Phishing URL & Homograph Inspector',
+    tagline: 'كشف انتحال Punycode/IDN وخدع @ وإعادة التوجيه المفتوحة وتحييد الروابط',
+    description:
+      'حلل الروابط المشبوهة بأمان تام دون فتحها: يكشف المحلل الأحرف السيريلية المنتحلة (Homograph)، وعناوين IP المخفية، ومعاملات التوجيه الخطيرة، ويزيل التتبع مع إخراج رابط محايد لتقارير SOC.',
+    category: 'cyber',
+    categoryLabel: 'الأمن السيبراني وSOC',
+    featured: true,
+    runtimeNote: 'IDN Homograph · Open Redirect · Defang',
+    capabilities: [
+      'رصد ترميز xn-- والأحرف المنتحلة غير اللاتينية',
+      'تفكيك معاملات الرابط وكشف التوجيه المفتوح والتتبع',
+      'توليد نسخة محايدة hxxps[://] آمنة للتقارير',
+    ],
+    shortcutHint: '04',
+    previewSample: 'WARN: xn--p1ai homograph + @ host spoof\nSAFE: hxxps[://]evil[.]example',
+  },
+  {
+    id: 'payload-encoder-lab',
+    name: 'مختبر الحمولات والتشفير المتعدد',
+    englishName: 'Cyber Payload Codec & XSS Sanitizer',
+    tagline: 'تشفير وفك تلقائي متعدد الطبقات (Base64/Hex/URL/Unicode/ROT) وفحص XSS/SQLi',
+    description:
+      'أداة اختبار اختراق وأمن تطبيقات تتيح ترميز الحمولات بـ 9 صيغ متزامنة، وفك طبقات الترميز تلقائياً بضغطة زر، وفحص مخاطر الحقن مع إخراج بدائل HTML و SQL الآمنة.',
+    category: 'cyber',
+    categoryLabel: 'الأمن السيبراني وSOC',
+    featured: true,
+    runtimeNote: '9 Codecs · Auto-Peel · XSS/SQLi Sanitizer',
+    capabilities: [
+      '9 ترميزات متزامنة تشمل Double URL و Base64URL و Hex',
+      'اكتشاف وفك الطبقات المشفرة تلقائياً خطوة بخطوة',
+      'فحص تواقيع XSS/SQLi وتوليد الاستعلامات المعاملة',
+    ],
+    shortcutHint: '05',
+    previewSample: 'Base64URL | Hex \\x3c | Unicode \\u003c\ndb.query("... WHERE id = $1", [input])',
+  },
+  {
+    id: 'passkey-entropy-lab',
+    name: 'محلل الإنتروبيا ومختبر TOTP 2FA',
+    englishName: 'Password Entropy & RFC 6238 TOTP Lab',
+    tagline: 'حساب زمن الكسر عبر 4 عتادات GPU، مولد رموز 2FA الحية، ومفاتيح API',
+    description:
+      'قيّم متانة كلمات المرور بالبتات الفعلية واكتشف أنماط لوحة المفاتيح مع محاكاة زمن الكسر حتى 10 تريليون محاولة/ثانية، إضافةً لمولد TOTP 2FA حي بتوقيت 30 ثانية ورموز الاسترداد.',
+    category: 'cyber',
+    categoryLabel: 'الأمن السيبراني وSOC',
+    featured: true,
+    runtimeNote: 'Entropy Bits · GPU Crack Time · Live TOTP',
+    capabilities: [
+      'حساب زمن الكسر عبر 4 مستويات من الهجمات والعتاد',
+      'مولد RFC 6238 TOTP حي يتجدد كل 30 ثانية',
+      'توليد مفاتيح API ورموز استرداد وعبارات Diceware',
+    ],
+    shortcutHint: '06',
+    previewSample: 'Entropy: 112.4 bits | GPU 100B/s: Centuries\nTOTP [19s]: 482 910',
+  },
+  {
+    id: 'password-hash',
+    name: 'استوديو البصمات ومفكك JWT',
+    englishName: 'Crypto Hashing & JWT Inspector',
+    tagline: 'توليد كلمات مرور، بصمات SHA-1/256/512، وفك تشفير رموز JWT',
+    description:
+      'منظومة أمان شاملة لتوليد كلمات المرور والعبارات السرية عبر Web Crypto وحساب البصمات الأربع وفحص محتوى JWT وتواريخ انتهاء الصلاحية.',
+    category: 'security',
+    categoryLabel: 'التشفير والهوية',
+    featured: false,
+    runtimeNote: 'Web Crypto · SHA-512 · JWT · Base64',
+    capabilities: [
+      'مفكك رموز JWT مع قراءة وقت الانتهاء exp',
+      'حساب SHA-1 / SHA-256 / SHA-384 / SHA-512 معاً',
+      'ترميز وفك ترميز Base64 عربي بدون أخطاء',
+    ],
+    shortcutHint: '07',
+    previewSample: 'eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYWRtaW4ifQ',
+  },
+  {
+    id: 'json-formatter',
+    name: 'استوديو JSON والمحولات',
+    englishName: 'JSON Studio & TS/CSV Engine',
+    tagline: 'تنسيق، شجرة تفاعلية، توليد واجهات TypeScript، وتصدير CSV',
+    description:
+      'محرر متكامل لتحليل ملفات JSON المعقدة، استعراض الشجرة التفاعلية، ترتيب المفاتيح، توليد أنواع TypeScript تلقائياً، وتصدير الجداول إلى CSV.',
+    category: 'code',
+    categoryLabel: 'البرمجة والبيانات',
+    featured: false,
+    runtimeNote: 'JSON · TypeScript · CSV · شجرة تفاعلية',
+    capabilities: [
+      'توليد TypeScript Interfaces تلقائياً',
+      'تصدير المصفوفات إلى ملفات CSV',
+      'مستعرض شجري تفاعلي + رفع ملفات .json',
+    ],
+    shortcutHint: '08',
+    previewSample: 'interface Root {\n  suite: string;\n  modules: string[];\n}',
+  },
+  {
+    id: 'color-contrast',
+    name: 'مختبر الألوان والتدرج اللوني',
+    englishName: 'Color Scale & WCAG 2.1 Lab',
+    tagline: 'فحص تباين WCAG AA/AAA وتوليد سلم ظلال كامل (50–950)',
+    description:
+      'حاسبة دقيقة لنسب التباين وفق معايير الوصول العالمية مع تحويل HEX/RGB/HSL وتوليد تدرج 10 درجات لونية جاهز للنسخ إلى CSS وTailwind.',
+    category: 'design',
+    categoryLabel: 'التصميم والألوان',
+    featured: false,
+    runtimeNote: 'WCAG 2.1 · HEX/RGB/HSL · سلم 50–950',
+    capabilities: [
+      'فحص AA / AAA للنصوص والعناصر التفاعلية',
+      'توليد سلم ألوان 50 إلى 950 تلقائياً',
+      'تصدير متغيرات CSS و Tailwind @theme',
+    ],
+    shortcutHint: '09',
+    previewSample: '--brand-500: #2563EB;  /* 5.17:1 AA */',
+  },
+  {
+    id: 'qr-generator',
+    name: 'استوديو رموز QR المهني',
+    englishName: 'Structured QR Code Studio',
+    tagline: 'رموز QR للروابط، Wi-Fi، بطاقات الاتصال vCard، وWhatsApp',
+    description:
+      'مولد رموز استجابة سريعة متعدد الأنماط مع بناء تلقائي لصيغ Wi-Fi وvCard وفحص تباين ألوان الرمز قبل التنزيل بصيغتي SVG وPNG.',
+    category: 'converters',
+    categoryLabel: 'التحويل والشبكات',
+    featured: false,
+    runtimeNote: 'URL · Wi-Fi · vCard · WhatsApp · SVG/PNG',
+    capabilities: [
+      'قوالب مهيكلة لـ Wi-Fi وبطاقات الأعمال vCard',
+      'تصدير PNG بدقة حتى 1024px وSVG متجهي',
+      'تنبيه تلقائي عند ضعف تباين ألوان المسح',
+    ],
+    shortcutHint: '10',
+    previewSample: 'WIFI:T:WPA;S:MADARA_NET;P:••••;;',
+  },
+  {
+    id: 'markdown-studio',
+    name: 'محرر ومُعاين Markdown المتقدم',
+    englishName: 'Markdown Pro & HTML Exporter',
+    tagline: 'دعم الجداول، قوائم المهام، الروابط الآمنة، وتصدير .md / .html',
+    description:
+      'بيئة كتابة ثنائية اللوحة مع شريط أدوات تنسيق سريع ومعاينة آمنة تدعم الجداول والخطوط المائلة والغليظة والكتل البرمجية.',
+    category: 'text',
+    categoryLabel: 'النصوص والمحتوى',
+    featured: false,
+    runtimeNote: 'Tables · Checklists · Export .md / .html',
+    capabilities: [
+      'دعم الجداول وقوائم المهام التفاعلية',
+      'شريط إدراج سريع للتنسيقات والعناوين',
+      'تصدير مباشر بصيغتي Markdown و HTML',
+    ],
+    shortcutHint: '11',
+    previewSample: '| الأداة | الحالة |\n| --- | --- |\n| MADARA | نشط |',
+  },
+  {
+    id: 'regex-tester',
+    name: 'مختبر التعابير النمطية والاستبدال',
+    englishName: 'Regex Lab & Capture Groups',
+    tagline: 'تظليل التطابقات، جدول مجموعات الالتقاط، ووضع الاستبدال الحي',
+    description:
+      'أداة احترافية لبناء واختبار التعابير النمطية مع دعم أعلام Unicode العربية، عرض المجموعات الفرعية، وتطبيق الاستبدال الفوري.',
+    category: 'code',
+    categoryLabel: 'البرمجة والبيانات',
+    featured: false,
+    runtimeNote: 'Flags g/i/m/u · Groups Table · Replace',
+    capabilities: [
+      'جدول تفصيلي لمجموعات الالتقاط ($1, $2)',
+      'وضع استبدال النصوص المباشر',
+      'قوالب جاهزة لأرقام الهواتف والروابط والنص العربي',
+    ],
+    shortcutHint: '12',
+    previewSample: '/(?<user>[\\w.-]+)@(?<domain>\\w+\\.\\w+)/gu',
+  },
+  {
+    id: 'text-transformer',
+    name: 'معالج النصوص العربية والبرمجية',
+    englishName: 'Text Normalizer & Extractor',
+    tagline: 'لوحة إدخال وإخراج منفصلة، بحث واستبدال، واستخراج الروابط والبريد',
+    description:
+      'محول نصوص غير متلف يحافظ على النص الأصلي ويطبق التنقيح العربي، تحويل حالات التسمية البرمجية، واستخراج البريد الإلكتروني والروابط.',
+    category: 'text',
+    categoryLabel: 'النصوص والمحتوى',
+    featured: false,
+    runtimeNote: 'إدخال/إخراج مزدوج · Slugify · Extract',
+    capabilities: [
+      'توحيد الحروف العربية وإزالة التشكيل بدقة',
+      'استخراج كافة الإيميلات والروابط من أي نص',
+      'إحصائيات دقيقة للأحرف والكلمات والبايتات',
+    ],
+    shortcutHint: '13',
+    previewSample: 'normalizeArabic() -> cleanSlug -> extractUrls()',
+  },
+  {
+    id: 'unit-converter',
+    name: 'حاسبة الشبكات CIDR والوحدات',
+    englishName: 'Subnet, Epoch & Dev Units',
+    tagline: 'حاسبة IPv4 CIDR، زمن نقل الملفات، وحدات CSS، والطابع الزمني',
+    description:
+      'أربع حاسبات هندسية دقيقة لحساب عناوين الشبكات والأقنعة الفرعية، وزمن تحميل البيانات، وتحويل px/rem، والطوابع الزمنية.',
+    category: 'converters',
+    categoryLabel: 'التحويل والشبكات',
+    featured: false,
+    runtimeNote: 'IPv4 CIDR · Transfer Time · CSS · Epoch',
+    capabilities: [
+      'حاسبة شبكات IPv4 CIDR بالكامل (Host/Broadcast)',
+      'حساب مدة نقل البيانات حسب سرعة الاتصال',
+      'تحويل CSS px/rem/em/vw ومقارنة التواريخ',
+    ],
+    shortcutHint: '14',
+    previewSample: '192.168.10.0/24  ->  254 Usable Hosts',
+  },
+  {
+    id: 'css-studio',
+    name: 'استوديو التخطيط والتدرجات CSS',
+    englishName: 'CSS Gradient, Shadow & Grid Lab',
+    tagline: 'مولد تدرجات خطية ودائرية، ظلال متعددة الطبقات، وشبكات CSS Grid',
+    description:
+      'مساحة تصميم بصرية لضبط التدرجات والظلال وتخطيطات CSS Grid المتجاوبة مع نسخ الشيفرة الجاهزة لـ CSS أو Tailwind.',
+    category: 'design',
+    categoryLabel: 'التصميم والألوان',
+    featured: false,
+    runtimeNote: 'Linear/Radial · Shadows · Grid Generator',
+    capabilities: [
+      'تدرجات خطية ودائرية قابلة للضبط بالزوايا',
+      'مولد شبكات CSS Grid تفاعلي بعدد الأعمدة والفجوات',
+      'نسخ شيفرات CSS و Tailwind بضغطة زر',
+    ],
+    shortcutHint: '15',
+    previewSample: 'grid-template-columns: repeat(3, minmax(0, 1fr));',
+  },
+  {
+    id: 'text-diff',
+    name: 'مقارن الأكواد والنصوص LCS Diff',
+    englishName: 'LCS Line-by-Line Diff Engine',
+    tagline: 'خوارزمية LCS لمقارنة الأسطر بدقة دون انزياح مع رفع الملفات',
+    description:
+      'محرك مقارنة حقيقي يعتمد خوارزمية أطول سلسلة مشتركة (LCS) لاكتشاف الأسطر المضافة والمحذوفة بدقة حتى عند إضافة أسطر جديدة في المنتصف.',
+    category: 'code',
+    categoryLabel: 'البرمجة والبيانات',
+    featured: false,
+    runtimeNote: 'خوارزمية LCS · تجاهل المسافات · رفع ملفات',
+    capabilities: [
+      'محاذاة دقيقة للأسطر عبر خوارزمية LCS',
+      'خيار تجاهل المسافات الفارغة في المقارنة',
+      'إمكانية تحميل ملفين نصيين أو برمجيين للمقارنة',
+    ],
+    shortcutHint: '16',
+    previewSample: '- timeout: 3000\n+ timeout: 5000\n+ retryBackoff: true',
+  },
+];
+
+export const WORKFLOW_PRESETS: WorkflowPreset[] = [
+  {
+    id: 'wf-soc-incident',
+    title: 'مسار الاستجابة للحوادث الأمنية (SOC Triage)',
+    audience: 'لفرق الأمن السيبراني ومدراء الأنظمة',
+    summary:
+      'استخرج مؤشرات الاختراق من سجلات الهجوم، افحص الروابط المشبوهة، وشفر تقرير الحادثة بـ AES-256 قبل مشاركته.',
+    steps: [
+      {
+        toolId: 'log-ioc-hunter',
+        actionTitle: '1. تحليل السجلات واستخراج IPs والهاشات',
+        detail: 'ارصد هجمات SQLi وXSS وصدّر حزمة IOC محايدة بصيغة JSON.',
+      },
+      {
+        toolId: 'phishing-url-inspector',
+        actionTitle: '2. تفكيك الروابط المشبوهة وكشف IDN',
+        detail: 'افحص النطاقات المنتحلة ومعاملات التوجيه دون فتح الرابط.',
+      },
+      {
+        toolId: 'aes-rsa-vault',
+        actionTitle: '3. تشفير تقرير الحادثة بـ AES-256-GCM',
+        detail: 'احمِ الأدلة الحساسة بعبارة مرور قبل إرسالها للفريق.',
+      },
+    ],
+  },
+  {
+    id: 'wf-appsec-hardening',
+    title: 'مسار تحصين تطبيقات الويب قبل النشر (AppSec)',
+    audience: 'لمطوري الويب ومهندسي البنية السحابية',
+    summary:
+      'دقق ترويسات HTTP الأمنية، ابنِ سياسة CSP صارمة، واختبر متانة كلمات المرور ومفاتيح 2FA.',
+    steps: [
+      {
+        toolId: 'http-headers-audit',
+        actionTitle: '1. تدقيق الترويسات وبناء CSP لـ Nginx',
+        detail: 'اكشف الثغرات الحرجة وولّد إعدادات HSTS وCSP الجاهزة.',
+      },
+      {
+        toolId: 'payload-encoder-lab',
+        actionTitle: '2. فحص وتحييد مدخلات XSS و SQLi',
+        detail: 'تأكد من تعقيم المخرجات وتطبيق الاستعلامات المعاملة.',
+      },
+      {
+        toolId: 'passkey-entropy-lab',
+        actionTitle: '3. توليد مفاتيح API ورموز TOTP 2FA',
+        detail: 'أنشئ مفاتيح عشوائية عالية الإنتروبيا ورموز استرداد.',
+      },
+    ],
+  },
+  {
+    id: 'wf-api-security',
+    title: 'مسار فحص الـ API وتدقيق الرموز الأمنية',
+    audience: 'لمهندسي الخلفية والأنظمة',
+    summary:
+      'حول استجابات JSON إلى واجهات TypeScript، افحص رموز JWT، وقارن التعديلات عبر خوارزمية LCS Diff.',
+    steps: [
+      {
+        toolId: 'json-formatter',
+        actionTitle: '1. تحليل JSON وتوليد واجهات TypeScript',
+        detail: 'افحص الاستجابة واستخرج تعريفات الأنواع أو ملف CSV مباشرة.',
+      },
+      {
+        toolId: 'password-hash',
+        actionTitle: '2. فك تشفير JWT وحساب SHA-256',
+        detail: 'تحقق من صلاحية الـ Token وبيانات الحمولة الداخلية.',
+      },
+      {
+        toolId: 'text-diff',
+        actionTitle: '3. مقارنة النسختين بخوارزمية LCS',
+        detail: 'اكشف الحقول المضافة أو المحذوفة بدقة سطرية كاملة.',
+      },
+    ],
+  },
+];
